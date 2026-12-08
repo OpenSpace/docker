@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y curl zip unzip autoconf autoconf-archiv
 #   --build-arg VCPKG_COMMIT=<new baseline>
 # or update the checkout from inside a running container with
 #   git -C /vcpkg fetch --depth 1 origin <new baseline> && git -C /vcpkg checkout FETCH_HEAD
-ARG VCPKG_COMMIT=04a9d8e5212d01ee1dd9478eadd9caade4f8b0d4
+ARG VCPKG_COMMIT=c424a39c3297a88fd83c6c797fcc3be932afed2a
 RUN git init -q /vcpkg && \
     git -C /vcpkg remote add origin https://github.com/microsoft/vcpkg && \
     git -C /vcpkg fetch --depth 1 -q origin ${VCPKG_COMMIT} && \
