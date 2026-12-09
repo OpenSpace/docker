@@ -1,2 +1,3 @@
 build/data/build.sh eol=lf
+build/data/entrypoint.sh eol=lf
 

@@ -109,6 +109,8 @@ The other `build/build-all.sh` does the same as the Windows batch script for Lin
 
 The `build.sh` script can take one optional argument, which is the branch that should be built. If the parameter is left out, the `master` branch is built instead.
 
+Whenever a container is started, it first updates the vcpkg checkout in `/vcpkg` to the newest commit on vcpkg's master branch. This means that the images do not have to be rebuilt when OpenSpace moves its vcpkg baseline. If the update fails, for example because there is no network connection, the existing checkout is used instead.
+
 
 ## `jenkins`
 The Dockerfiles in this folder contain Dockerfile instructions to use any other image as a Jenkins build node for the [dev.openspaceproject.com](dev.openspaceproject.com) page.

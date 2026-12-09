@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y curl zip unzip autoconf autoconf-archiv
 
 # Prepare vcpkg. OpenSpace uses the "builtin" registry, which requires its baseline commit
 # to be part of the history of this checkout, so this has to be a full clone. Instead of
-# rebuilding the image, the checkout is kept up to date by a Jenkins job on the nodes
+# rebuilding the image, the checkout is updated by entrypoint.sh whenever a container starts
 RUN git clone -q https://github.com/microsoft/vcpkg /vcpkg && \
     /vcpkg/bootstrap-vcpkg.sh -disableMetrics
 ENV VCPKG_ROOT=/vcpkg
@@ -41,4 +41,7 @@ RUN curl -fL --retry 3 -o /usr/local/bin/linuxdeploy https://github.com/linuxdep
 # Setting up the environment so that we can quickly build OpenSpace from the container
 ENV CMAKE_EXPORT_COMPILE_COMMANDS=1
 COPY --chmod=755 data/build.sh /
+COPY --chmod=755 data/entrypoint.sh /
 WORKDIR "/"
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/bin/bash"]
