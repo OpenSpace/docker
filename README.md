@@ -111,6 +111,8 @@ The `build.sh` script can take one optional argument, which is the branch that s
 
 Whenever a container is started, it first updates the vcpkg checkout in `/vcpkg` to the newest commit on vcpkg's master branch. This means that the images do not have to be rebuilt when OpenSpace moves its vcpkg baseline. If the update fails, for example because there is no network connection, the existing checkout is used instead.
 
+The `Jenkinsfile` at the root of this repository builds all of these images as `openspace-{name}` on every machine with the `linux-docker` label on [dev.openspaceproject.com](dev.openspaceproject.com), which is where the OpenSpace pipeline uses them. Only builds of the `master` branch replace the images on the machines, every other branch only checks that the images still build. All images share the `vcpkg-cache` volume for their vcpkg binary caches, which survives the rebuild of the images, but every image uses its own `/mnt/vcpkg-cache/{name}` subfolder in it.
+
 
 ## `jenkins`
 The Dockerfiles in this folder contain Dockerfile instructions to use any other image as a Jenkins build node for the [dev.openspaceproject.com](dev.openspaceproject.com) page.
